@@ -12,8 +12,106 @@
   <link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/images/icon.png">
   
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- Stylesheet with Cache Busting -->
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.2">
+  <style>
+    /* Infallible Fallback for Client Proof Showcase */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .proof-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1100px) {
+      .proof-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .proof-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      border: 1px solid #E2E8F0;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .proof-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px -3px rgba(16, 45, 80, 0.12);
+    }
+    .proof-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      background: #0F172A;
+      overflow: hidden;
+    }
+    .proof-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.5s ease;
+    }
+    .proof-card:hover .proof-img-wrap img {
+      transform: scale(1.04);
+    }
+    .proof-body {
+      padding: 1.1rem 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .proof-client {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 0.5rem;
+      margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .proof-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .pill-red { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .pill-blue { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .pill-amber { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .pill-green { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .pill-purple { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
+    .pill-orange { background: #FFF7ED; color: #C2410C; border: 1px solid #FFEDD5; }
+    .proof-loc { font-size: 0.72rem; color: #64748B; font-weight: 600; }
+    .proof-title { font-size: 1.02rem; font-weight: 800; color: #102D50; line-height: 1.35; margin-bottom: 0.45rem; }
+    .proof-desc { font-size: 0.82rem; color: #475569; line-height: 1.55; }
+    .trust-banner-card {
+      background: linear-gradient(135deg, #0F2848 0%, #163E70 100%);
+      border-radius: 16px;
+      color: #FFFFFF;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      margin-top: 2rem;
+    }
+    @media (max-width: 768px) {
+      .trust-banner-card { flex-direction: column; padding: 1.5rem; gap: 1.25rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -203,21 +301,21 @@
       </div>
 
       <div class="grid-3">
-        <!-- 1. Plastik Industri -->
+        <!-- 1. Plastik YnW Plastindo -->
         <div class="product-card">
           <div>
             <div class="product-img">
-              <img src="assets/images/plastik.png" alt="Plastik Umum dan Industri">
-              <span class="product-badge">Kategori 1</span>
+              <img src="assets/images/ynw-plastindo.webp" alt="Plastik YnW Plastindo">
+              <span class="product-badge">Merek Resmi YnW Plastindo</span>
             </div>
             <div class="product-body">
-              <h3 class="product-name">Plastik Umum & Industri</h3>
-              <p class="product-tagline">Material plastik teknik manufaktur & industri</p>
-              <p class="product-desc">Berbagai jenis material plastik teknik dalam bentuk sheet, rod, tube, dan roll. PE, PP, PVC, PU, PTFE (Teflon), POM (Delrin), Nylon, Acrylic, dan HDPE.</p>
+              <h3 class="product-name">Plastik YnW Plastindo</h3>
+              <p class="product-tagline">Kantong Sampah Besar, PE, Kresek, Mulsa & Selang Pertanian</p>
+              <p class="product-desc">Lini produk plastik berkualitas merek resmi <strong>YnW Plastindo</strong>: Kantong Sampah Besar berbagai ukuran, Plastik PE (1/4 kg, 1/2 kg, 1 kg), Plastik Kresek, Mulsa Pertanian, dan Selang Irigasi.</p>
               <ul class="product-list">
-                <li><span>✓</span> Plastic Sheet / Lembaran</li>
-                <li><span>✓</span> Roll / Film Plastik</li>
-                <li><span>✓</span> Plastic Rod & Tube</li>
+                <li><span>✓</span> Kantong Sampah Besar (Berbagai Ukuran & Tebal)</li>
+                <li><span>✓</span> Plastik PE (1/4 kg, 1/2 kg, 1 kg) & Kresek Belanja</li>
+                <li><span>✓</span> Plastik Mulsa & Selang Irigasi Pertanian</li>
               </ul>
             </div>
           </div>
@@ -454,46 +552,12 @@
         <div class="badge badge-orange">Dokumentasi Nyata & Kepercayaan Mitra</div>
         <h2 class="section-title">Aktivitas Suplai & Jangkauan Pengiriman Langsung</h2>
         <p class="section-desc">
-          Bukti nyata operasional PT YnW Multi Teknik Plastindo — melayani kebutuhan perhotelan berbintang, toko grosir, sentra industri spare part, bengkel otomotif, hingga pendistribusian langsung dengan armada sendiri di Lampung.
+          Bukti nyata operasional PT YnW Multi Teknik Plastindo — melayani kebutuhan sentra industri spare part, pasar induk, toko sembako, bengkel otomotif, hingga pendistribusian langsung dengan armada sendiri di Lampung.
         </p>
       </div>
 
       <div class="proof-grid">
-        <!-- Card 1: Akar Hotels & Resorts -->
-        <div class="proof-card">
-          <div class="proof-img-wrap">
-            <img src="assets/images/kemitraan-akar-hotel.webp" alt="Kerja Sama Pengadaan Plastik HD Sampah dengan Akar Hotels & Resorts">
-          </div>
-          <div class="proof-body">
-            <div class="proof-client">
-              <span class="proof-pill-badge pill-red">Perhotelan & Resor</span>
-              <span class="proof-loc">📍 Bandar Lampung</span>
-            </div>
-            <h3 class="proof-title">Akar Hotels & Resorts</h3>
-            <p class="proof-desc">
-              Pengadaan berkala kantong plastik HD sampah heavy-duty & bersertifikasi daur ulang ramah lingkungan untuk operasional housekeeping dan sanitasi hotel berbintang.
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 2: AW Grosir -->
-        <div class="proof-card">
-          <div class="proof-img-wrap">
-            <img src="assets/images/kemitraan-aw-grosir.webp" alt="Kemitraan Pasokan Grosir Plastik dengan AW Grosir">
-          </div>
-          <div class="proof-body">
-            <div class="proof-client">
-              <span class="proof-pill-badge pill-blue">Grosir & Retail</span>
-              <span class="proof-loc">📍 Bandar Lampung</span>
-            </div>
-            <h3 class="proof-title">AW Grosir</h3>
-            <p class="proof-desc">
-              Pasokan rutin partai besar / bal-balan plastik (Plastik HD Sampah & PE Bening) untuk memenuhi perputaran toko grosir dan kebutuhan pelanggan ritel.
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 3: Samudra Diesel Part -->
+        <!-- Card 1: Samudra Diesel Part -->
         <div class="proof-card">
           <div class="proof-img-wrap">
             <img src="assets/images/dokumentasi-samudra-diesel.webp" alt="Support Plastik Khusus Komponen Alat Berat ke Samudra Diesel Part">
@@ -642,7 +706,7 @@
         <div>
           <h4 class="footer-col-title">Kategori Produk</h4>
           <ul class="footer-links">
-            <li><a href="produk-plastik">Plastik Umum & Industri</a></li>
+            <li><a href="produk-plastik">Plastik YnW Plastindo</a></li>
             <li><a href="produk-spare-part">Spare Part Alat Berat</a></li>
             <li><a href="produk-hydraulic-hose">Hydraulic Hose & Industri</a></li>
             <li><a href="produk-bearing">Bearing Berbagai Tipe</a></li>
